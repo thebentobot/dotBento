@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.10.3](https://github.com/thebentobot/dotBento/compare/v2.10.2...v2.10.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* upgrade to .NET 11 ([75c9777](https://github.com/thebentobot/dotBento/commit/75c97771c4256ada19064da60645b2fda8403140))
+* upgrade to .NET 11 ([0374623](https://github.com/thebentobot/dotBento/commit/0374623e37c487875bfbe278daf5d1233bde0a29))
+
 ## [2.10.2](https://github.com/thebentobot/dotBento/compare/v2.10.1...v2.10.2) (2026-11-18)
 
 
