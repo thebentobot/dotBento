@@ -51,7 +51,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "The WebApi Dockerfile deliberately follows the rolling sdk:10.0 tag, so Renovate must not pin it to an exact SDK patch.",
+      "description": "The WebApi Dockerfile deliberately follows the rolling sdk:11.0 tag, so Renovate must not pin it to an exact SDK patch.",
       "matchFileNames": [
         "src/dotBento.WebApi/Dockerfile"
       ],
