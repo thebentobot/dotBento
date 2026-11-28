@@ -62,6 +62,8 @@ jobs:
           push: true
           tags: ghcr.io/thebentobot/dotbento:${{ github.event.release.tag_name }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=bot
+          cache-to: type=gha,mode=max,scope=bot
 
       - name: Build and push Web API image
         uses: docker/build-push-action@v7
@@ -71,6 +73,8 @@ jobs:
           push: true
           tags: ghcr.io/thebentobot/dotbento-webapi:${{ github.event.release.tag_name }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=webapi
+          cache-to: type=gha,mode=max,scope=webapi
 
       - name: Tailscale
         uses: tailscale/github-action@v4

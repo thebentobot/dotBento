@@ -7,17 +7,19 @@ WORKDIR /app
 FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS build
 WORKDIR /src
 COPY global.json .
+COPY ["src/dotBento.Bot/dotBento.Bot.csproj", "dotBento.Bot/"]
+COPY ["src/dotBento.Domain/dotBento.Domain.csproj", "dotBento.Domain/"]
+COPY ["src/dotBento.EntityFramework/dotBento.EntityFramework.csproj", "dotBento.EntityFramework/"]
+COPY ["src/dotBento.Infrastructure/dotBento.Infrastructure.csproj", "dotBento.Infrastructure/"]
+RUN dotnet restore "dotBento.Bot/dotBento.Bot.csproj"
 COPY ["src/dotBento.Bot", "dotBento.Bot/"]
 COPY ["src/dotBento.Domain", "dotBento.Domain/"]
 COPY ["src/dotBento.EntityFramework", "dotBento.EntityFramework/"]
 COPY ["src/dotBento.Infrastructure", "dotBento.Infrastructure/"]
-RUN dotnet restore "dotBento.Bot/dotBento.Bot.csproj"
-COPY . .
 WORKDIR "/src/dotBento.Bot"
-RUN dotnet build "dotBento.Bot.csproj" -c Release -o /app/build
 
 FROM build AS publish
-RUN dotnet publish "dotBento.Bot.csproj" -c Release -o /app/publish
+RUN dotnet publish "dotBento.Bot.csproj" -c Release -o /app/publish --no-restore
 
 FROM base AS final
 WORKDIR /app

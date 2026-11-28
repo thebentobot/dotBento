@@ -112,6 +112,8 @@ jobs:
           push: true
           tags: ghcr.io/thebentobot/dotbento:${{ steps.plan.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=bot
+          cache-to: type=gha,mode=max,scope=bot
 
       - name: Build and push Web API image
         if: steps.plan.outputs.action == 'deploy'
@@ -122,6 +124,8 @@ jobs:
           push: true
           tags: ghcr.io/thebentobot/dotbento-webapi:${{ steps.plan.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=webapi
+          cache-to: type=gha,mode=max,scope=webapi
 
       - name: Recheck master after building
         id: fresh
