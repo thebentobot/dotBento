@@ -91,10 +91,6 @@ jobs:
           tags: type=raw,value=${{ steps.plan.outputs.tag }}
           labels: org.opencontainers.image.revision=${{ steps.plan.outputs.revision }}
 
-      - name: Set up QEMU
-        if: steps.plan.outputs.action == 'deploy'
-        uses: docker/setup-qemu-action@v4
-
       - name: Set up Docker Buildx
         if: steps.plan.outputs.action == 'deploy'
         uses: docker/setup-buildx-action@v4
