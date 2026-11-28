@@ -17,8 +17,8 @@
       <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
       <PackageReference Include="Serilog" Version="4.4.0" />
-      <PackageReference Include="SkiaSharp" Version="4.156.1" />
-      <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.156.1" />
+      <PackageReference Include="SkiaSharp" Version="4.157.0" />
+      <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
     </ItemGroup>
 
     <ItemGroup>
