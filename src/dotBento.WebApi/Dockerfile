@@ -8,6 +8,13 @@ FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
+COPY src/dotBento.WebApi/dotBento.WebApi.csproj dotBento.WebApi/
+COPY src/dotBento.EntityFramework/dotBento.EntityFramework.csproj dotBento.EntityFramework/
+COPY src/dotBento.Infrastructure/dotBento.Infrastructure.csproj dotBento.Infrastructure/
+COPY src/dotBento.Domain/dotBento.Domain.csproj dotBento.Domain/
+
+RUN dotnet restore "dotBento.WebApi/dotBento.WebApi.csproj"
+
 COPY src/dotBento.WebApi/ dotBento.WebApi/
 COPY src/dotBento.EntityFramework/ dotBento.EntityFramework/
 COPY src/dotBento.Infrastructure/ dotBento.Infrastructure/
@@ -15,11 +22,9 @@ COPY src/dotBento.Domain/ dotBento.Domain/
 
 WORKDIR /src/dotBento.WebApi
 
-RUN dotnet restore "dotBento.WebApi.csproj"
-
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "dotBento.WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "dotBento.WebApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false --no-restore
 
 FROM base AS final
 WORKDIR /app

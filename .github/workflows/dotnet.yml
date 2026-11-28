@@ -10,6 +10,10 @@ on:
   pull_request:
     branches: ["master"]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +24,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 11.0.100
+          global-json-file: global.json
       - name: Restore dependencies
         run: dotnet restore dotBento.sln
       - name: Build
@@ -35,9 +39,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dockerfile:
-          - src/Dockerfile
-          - src/dotBento.WebApi/Dockerfile
+        include:
+          - dockerfile: src/Dockerfile
+            scope: bot
+          - dockerfile: src/dotBento.WebApi/Dockerfile
+            scope: webapi
     steps:
       - uses: actions/checkout@v7
       - name: Set up Docker Buildx
@@ -49,3 +55,5 @@ jobs:
           file: ${{ matrix.dockerfile }}
           platforms: linux/amd64
           push: false
+          cache-from: type=gha,scope=${{ matrix.scope }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.scope }}

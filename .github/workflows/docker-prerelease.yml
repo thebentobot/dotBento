@@ -91,10 +91,6 @@ jobs:
           tags: type=raw,value=${{ steps.plan.outputs.tag }}
           labels: org.opencontainers.image.revision=${{ steps.plan.outputs.revision }}
 
-      - name: Set up QEMU
-        if: steps.plan.outputs.action == 'deploy'
-        uses: docker/setup-qemu-action@v4
-
       - name: Set up Docker Buildx
         if: steps.plan.outputs.action == 'deploy'
         uses: docker/setup-buildx-action@v4
@@ -116,6 +112,8 @@ jobs:
           push: true
           tags: ghcr.io/thebentobot/dotbento:${{ steps.plan.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=bot
+          cache-to: type=gha,mode=max,scope=bot
 
       - name: Build and push Web API image
         if: steps.plan.outputs.action == 'deploy'
@@ -126,6 +124,8 @@ jobs:
           push: true
           tags: ghcr.io/thebentobot/dotbento-webapi:${{ steps.plan.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=webapi
+          cache-to: type=gha,mode=max,scope=webapi
 
       - name: Recheck master after building
         id: fresh
