@@ -20,7 +20,7 @@ services:
       - bento_net
 
   valkey:
-    image: valkey/valkey:9.2.0-alpine
+    image: valkey/valkey:9.2.1-alpine
     container_name: bento-valkey
     restart: unless-stopped
     command: ["valkey-server", "--save", "", "--appendonly", "no"]
