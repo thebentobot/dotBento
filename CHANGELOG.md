@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.4](https://github.com/thebentobot/dotBento/compare/v2.10.3...v2.10.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* Merge pull request [#691](https://github.com/thebentobot/dotBento/issues/691) from thebentobot/renovate/htmlsanitizer-11.x ([6b04a0c](https://github.com/thebentobot/dotBento/commit/6b04a0c198be3813eec805f2fe854abfc4a8b44f))
+
 ## [2.10.3](https://github.com/thebentobot/dotBento/compare/v2.10.2...v2.10.3) (2026-11-28)
 
 
