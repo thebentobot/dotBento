@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.6](https://github.com/thebentobot/dotBento/compare/v2.10.5...v2.10.6) (2026-12-09)
+
+
+### Bug Fixes
+
+* Merge pull request [#699](https://github.com/thebentobot/dotBento/issues/699) from thebentobot/renovate/dotnet-reportgenerator-globaltool-5.x ([6c75e5c](https://github.com/thebentobot/dotBento/commit/6c75e5cc4a51df7b54e4016e9faad29ca01bfc91))
+
 ## [2.10.5](https://github.com/thebentobot/dotBento/compare/v2.10.4...v2.10.5) (2026-12-07)
 
 
