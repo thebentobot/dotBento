@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.2](https://github.com/thebentobot/dotBento/compare/v2.11.1...v2.11.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump Serilog.Formatting.Compact and Serilog.Sinks.Console to match Serilog.AspNetCore 11.0.1 ([37a8cf4](https://github.com/thebentobot/dotBento/commit/37a8cf4a16cab0ec2ad0bc762b2c9dc5604cb9a1))
+
 ## [2.11.1](https://github.com/thebentobot/dotBento/compare/v2.11.0...v2.11.1) (2026-12-12)
 
 
