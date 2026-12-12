@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.11.1](https://github.com/thebentobot/dotBento/compare/v2.11.0...v2.11.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **discord:** make server members intent opt-in ([b4d2d4c](https://github.com/thebentobot/dotBento/commit/b4d2d4cb447f149c47a9ef649d7af9f517ccddc6))
+* **discord:** make server members intent opt-in ([d73d862](https://github.com/thebentobot/dotBento/commit/d73d86270cce03a23bea17971d5bb978bfddb185))
+
 ## [2.11.0](https://github.com/thebentobot/dotBento/compare/v2.10.5...v2.11.0) (2026-12-12)
 
 
