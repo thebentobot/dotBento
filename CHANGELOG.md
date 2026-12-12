@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.11.0](https://github.com/thebentobot/dotBento/compare/v2.10.5...v2.11.0) (2026-12-12)
+
+
+### Features
+
+* **about:** link to the privacy policy ([baef767](https://github.com/thebentobot/dotBento/commit/baef767d6862fb822f5e0f5f52d031ced23b9759))
+* **about:** link to the privacy policy ([6daf168](https://github.com/thebentobot/dotBento/commit/6daf16807f119656b26981f0d92d59f94b35d896))
+
+
+### Bug Fixes
+
+* Merge pull request [#699](https://github.com/thebentobot/dotBento/issues/699) from thebentobot/renovate/dotnet-reportgenerator-globaltool-5.x ([6c75e5c](https://github.com/thebentobot/dotBento/commit/6c75e5cc4a51df7b54e4016e9faad29ca01bfc91))
+
 ## [2.10.5](https://github.com/thebentobot/dotBento/compare/v2.10.4...v2.10.5) (2026-12-07)
 
 
