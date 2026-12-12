@@ -176,6 +176,25 @@ public sealed class Startup
         await Task.Delay(-1);
     }
 
+    internal static DiscordSocketConfig CreateDiscordSocketConfig(Models.DiscordConfig config)
+    {
+        var intents = GatewayIntents.Guilds | GatewayIntents.GuildMessages |
+                      GatewayIntents.GuildMessageReactions | GatewayIntents.DirectMessages |
+                      GatewayIntents.DirectMessageReactions;
+        if (config.GuildMembersIntentEnabled)
+            intents |= GatewayIntents.GuildMembers;
+
+        return new DiscordSocketConfig
+        {
+            GatewayIntents = intents,
+            FormatUsersInBidirectionalUnicode = false,
+            AlwaysDownloadUsers = config.GuildMembersIntentEnabled && config.AlwaysDownloadUsers,
+            LogGatewayIntentWarnings = true,
+            LogLevel = LogSeverity.Info,
+            MessageCacheSize = 0,
+        };
+    }
+
     private void ConfigureServices(IServiceCollection services)
     {
         services.Configure<BotEnvConfig>(Configuration);
@@ -183,17 +202,7 @@ public sealed class Startup
         var presentation = new BotPresentation(config);
         services.AddSingleton(presentation).AddSingleton(config.Branding).AddSingleton(config.Features);
 
-        var discordClient = new DiscordSocketClient(new DiscordSocketConfig
-        {
-            GatewayIntents = GatewayIntents.Guilds | GatewayIntents.GuildMessages |
-                             GatewayIntents.GuildMessageReactions | GatewayIntents.GuildMembers |
-                             GatewayIntents.DirectMessages | GatewayIntents.DirectMessageReactions,
-            FormatUsersInBidirectionalUnicode = false,
-            AlwaysDownloadUsers = config.Discord.AlwaysDownloadUsers,
-            LogGatewayIntentWarnings = true,
-            LogLevel = LogSeverity.Info,
-            MessageCacheSize = 0,
-        });
+        var discordClient = new DiscordSocketClient(CreateDiscordSocketConfig(config.Discord));
 
         services
             .AddSingleton(discordClient)

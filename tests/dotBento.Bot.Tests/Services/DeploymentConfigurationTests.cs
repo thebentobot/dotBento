@@ -14,6 +14,31 @@ namespace dotBento.Bot.Tests.Services;
 public sealed class DeploymentConfigurationTests
 {
     [Theory]
+    [InlineData(null, false, false, false)]
+    [InlineData(false, true, false, false)]
+    [InlineData(true, false, true, false)]
+    [InlineData(true, true, true, true)]
+    public void DiscordGateway_RequestsMemberIntentAndDownloadsOnlyWhenEnabled(
+        bool? guildMembersIntent, bool downloadUsers, bool expectMemberIntent, bool expectDownloads)
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["Discord:AlwaysDownloadUsers"] = downloadUsers.ToString()
+        };
+        if (guildMembersIntent is bool enabled)
+            settings["Discord:GuildMembersIntentEnabled"] = enabled.ToString();
+        var config = new ConfigurationBuilder().AddInMemoryCollection(settings).Build().Get<BotEnvConfig>()!;
+
+        var socketConfig = Startup.CreateDiscordSocketConfig(config.Discord);
+
+        const GatewayIntents standardIntents = GatewayIntents.Guilds | GatewayIntents.GuildMessages |
+            GatewayIntents.GuildMessageReactions | GatewayIntents.DirectMessages | GatewayIntents.DirectMessageReactions;
+        Assert.Equal(standardIntents, socketConfig.GatewayIntents & ~GatewayIntents.GuildMembers);
+        Assert.Equal(expectMemberIntent, socketConfig.GatewayIntents.HasFlag(GatewayIntents.GuildMembers));
+        Assert.Equal(expectDownloads, socketConfig.AlwaysDownloadUsers);
+    }
+
+    [Theory]
     [InlineData(null, "https://bentobot.xyz/privacy-policy")]
     [InlineData("https://example.com/privacy", "https://example.com/privacy")]
     [InlineData("", null)]
