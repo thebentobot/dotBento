@@ -181,6 +181,7 @@ Website and documentation pages can be configured independently:
 | Variable | When omitted |
 | --- | --- |
 | `Branding__FeaturesUrl` | Website URL + `/features` |
+| `Branding__PrivacyPolicyUrl` | Website URL + `/privacy-policy` |
 | `Branding__LeaderboardUrl` | Website URL + `/leaderboard` |
 | `Branding__TroubleshootingUrl` | Documentation URL + `/troubleshooting/` |
 | `Branding__ServerSettingsGuideUrl` | Documentation URL + `/guides/server-settings/` |
