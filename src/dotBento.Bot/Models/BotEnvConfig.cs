@@ -52,6 +52,8 @@ public sealed class PrometheusConfig
 
 public sealed class DiscordConfig
 {
+    public bool GuildMembersIntentEnabled { get; set; }
+
     // Downloading every member is expensive for bots connected to many servers.
     public bool AlwaysDownloadUsers { get; set; }
 

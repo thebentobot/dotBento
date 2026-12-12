@@ -58,7 +58,9 @@ Panels using `bot_gateway_*`, `dotbento_discord_cached_*`, `bot_active_users_cou
 
 ## Configuration and behavior
 
-`Discord__AlwaysDownloadUsers=false` is the default. Setting it to `true` restores full-member downloading on guild availability for comparison or compatibility; scheduled member cleanup still runs every two hours. Guild-member intents remain enabled. Commands use interaction members, cached members or one targeted REST lookup, rather than a full-member download. Required-member failures produce a controlled response; decorative details can use global identity. Permission checks deny when a member cannot be resolved.
+`Discord__GuildMembersIntentEnabled` defaults to `false` so Bento can connect while Discord approval is pending. Set it to `true` and restart the bot after Discord enables Server Members Intent. Until then, member departures do not trigger immediate cleanup and server-specific avatar changes do not trigger immediate leaderboard updates.
+
+Commands such as `/avatar server` can resolve individual members from the interaction, cache or a targeted REST lookup. Full member downloads on guild availability are off by default and require both `Discord__GuildMembersIntentEnabled=true` and `Discord__AlwaysDownloadUsers=true`.
 
 The Spotify result cache retains at most 512 selected results, each for at most one day; search misses and failures are not cached. It is separately owned and does not impose a size limit on unrelated application caches. Both Loki sinks buffer at most 1,000 queued log events, plus an active batch; when full, the sink can drop new events. Console logging remains available.
 
