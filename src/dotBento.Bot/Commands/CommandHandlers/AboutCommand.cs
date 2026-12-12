@@ -22,6 +22,7 @@ public static class AboutCommand
             .WithDescription(brand.Description);
         BotPresentation.AddLink(response.Embed, $"Explore {brand.Name}'s features", brand.GetFeaturesUrl());
         BotPresentation.AddLink(response.Embed, "Browse all commands and guides", brand.DocumentationUrl);
+        BotPresentation.AddLink(response.Embed, "Privacy Policy", brand.GetPrivacyPolicyUrl());
         if (presentation.Config.Features.PatreonEnabled)
             BotPresentation.AddLink(response.Embed, $"Want additional benefits when using {brand.DisplayName}?", brand.PatreonUrl);
         BotPresentation.AddLink(response.Embed, presentation.DonationLinkTitle, brand.KoFiUrl);

@@ -12,6 +12,7 @@ public sealed class Branding
     public string WebsiteUrl { get; set; } = "https://bentobot.xyz";
     // Null inherits the existing root/path; an explicit empty string disables the page.
     public string? FeaturesUrl { get; set; }
+    public string? PrivacyPolicyUrl { get; set; }
     public string? LeaderboardUrl { get; set; }
     public string? TroubleshootingUrl { get; set; }
     public string? ServerSettingsGuideUrl { get; set; }
@@ -29,6 +30,7 @@ public sealed class Branding
     public string DefaultProfileDescription => $"I am a happy user of {DisplayName}😄";
 
     public string GetFeaturesUrl() => FeaturesUrl ?? JoinUrl(WebsiteUrl, "features");
+    public string GetPrivacyPolicyUrl() => PrivacyPolicyUrl ?? JoinUrl(WebsiteUrl, "privacy-policy");
     public string GetLeaderboardUrl(long? guildId = null)
     {
         var root = LeaderboardUrl ?? JoinUrl(WebsiteUrl, "leaderboard");

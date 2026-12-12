@@ -14,6 +14,23 @@ namespace dotBento.Bot.Tests.Services;
 public sealed class DeploymentConfigurationTests
 {
     [Theory]
+    [InlineData(null, "https://bentobot.xyz/privacy-policy")]
+    [InlineData("https://example.com/privacy", "https://example.com/privacy")]
+    [InlineData("", null)]
+    public void AboutCommand_ShowsConfiguredPrivacyPolicy(string? configuredUrl, string? expectedUrl)
+    {
+        var presentation = new BotPresentation(new() { Branding = new() { PrivacyPolicyUrl = configuredUrl } });
+
+        var about = AboutCommand.BuildEmbed("https://example.com/avatar.png", presentation);
+
+        var policyLinks = about.Embed.Fields.Where(field => field.Name == "Privacy Policy");
+        if (expectedUrl is null)
+            Assert.Empty(policyLinks);
+        else
+            Assert.Equal(expectedUrl, Assert.Single(policyLinks).Value);
+    }
+
+    [Theory]
     [InlineData(true, true)]
     [InlineData(true, false)]
     [InlineData(false, true)]
