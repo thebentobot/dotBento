@@ -1,5 +1,31 @@
 # Changelog
 
+## [2.11.4](https://github.com/thebentobot/dotBento/compare/v2.11.3...v2.11.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **release-please:** apply config so chore commits trigger releases ([fdef8eb](https://github.com/thebentobot/dotBento/commit/fdef8eb3fc397d3393a6c947870391e3fbec8052))
+* **release-please:** apply config so chore commits trigger releases ([bd88c3a](https://github.com/thebentobot/dotBento/commit/bd88c3a9a65ef0364b27a180d3d9e659d2bc2260))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency microsoft.net.test.sdk to 18.13.0 ([89dc9b7](https://github.com/thebentobot/dotBento/commit/89dc9b749c3ba59bab534ff9d0512fb683803c70))
+* **deps:** update dependency microsoft.net.test.sdk to 18.13.0 ([2654e48](https://github.com/thebentobot/dotBento/commit/2654e4856733517b0562c3373a9b9c83d7d51e85))
+* **deps:** update dependency serilog.sinks.console to 6.1.2 ([4096fc4](https://github.com/thebentobot/dotBento/commit/4096fc42f77b659f32dbce6f68b50236b287200b))
+* **deps:** update dependency serilog.sinks.console to 6.1.2 ([ddfdc12](https://github.com/thebentobot/dotBento/commit/ddfdc12c548dbf3aefc62195b5e2f1a33301e553))
+* **deps:** update dependency serilog.sinks.file to v8 ([e065682](https://github.com/thebentobot/dotBento/commit/e065682f9234fe7883a7c156fbb33c37b315bc02))
+* **deps:** update dependency serilog.sinks.file to v8 ([96397a3](https://github.com/thebentobot/dotBento/commit/96397a3669181226c86165c39aa68066121923fd))
+* **deps:** update dependency xunit.v3 to 4.0.4 ([1c49981](https://github.com/thebentobot/dotBento/commit/1c499818984a9bca675ba1c39fd4e750762aa00a))
+* **deps:** update dependency xunit.v3 to 4.0.4 ([b30fe99](https://github.com/thebentobot/dotBento/commit/b30fe99288560d3dc952a6b6fc39301b85dce67e))
+* **deps:** update dotnet monorepo ([5e807a9](https://github.com/thebentobot/dotBento/commit/5e807a960d9536dae3bc626bd895a4f034eacf59))
+* **deps:** update dotnet monorepo ([17f3c5d](https://github.com/thebentobot/dotBento/commit/17f3c5de40779300908d46a9cb02b7001cb55793))
+* **deps:** update dotnet-sdk to v11.0.101 ([effa56a](https://github.com/thebentobot/dotBento/commit/effa56a46735550acacee040326d09f9ba23f78f))
+* **deps:** update dotnet-sdk to v11.0.101 ([aabc4eb](https://github.com/thebentobot/dotBento/commit/aabc4eb61d0e3d42b0ce06007163de244650cfe4))
+* **deps:** update nginx docker tag to v1.31.11 ([d6ec07b](https://github.com/thebentobot/dotBento/commit/d6ec07bf2c2885faa74408cea05e481f387bef37))
+* **deps:** update nginx docker tag to v1.31.11 ([30f1517](https://github.com/thebentobot/dotBento/commit/30f15171eea6fd4193f05e47055aa3ab8d322314))
+
 ## [2.11.3](https://github.com/thebentobot/dotBento/compare/v2.11.2...v2.11.3) (2026-12-26)
 
 
