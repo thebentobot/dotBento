@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.11.5](https://github.com/thebentobot/dotBento/compare/v2.11.4...v2.11.5) (2026-12-26)
+
+
+### Miscellaneous Chores
+
+* **deps:** update certbot/certbot docker tag to v5.12.1 ([574cb2e](https://github.com/thebentobot/dotBento/commit/574cb2edfb4ec6da0d8bba071163116f9c8e62c1))
+* **deps:** update grafana/grafana docker tag to v13.4.1 ([03426e7](https://github.com/thebentobot/dotBento/commit/03426e7605e75b6c044727eb4a5a012548c12284))
+* **deps:** update prom/prometheus docker tag to v3.17.0 ([ae24acd](https://github.com/thebentobot/dotBento/commit/ae24acd489295e036e217fe49b3e89b0c9fbbbec))
+* **deps:** update valkey/valkey docker tag to v9.2.2 ([c23dc1f](https://github.com/thebentobot/dotBento/commit/c23dc1f59bef5a17e0b2bbfb11a6c403b58f5ae7))
+
 ## [2.11.4](https://github.com/thebentobot/dotBento/compare/v2.11.3...v2.11.4) (2026-12-26)
 
 
