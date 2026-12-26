@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.3](https://github.com/thebentobot/dotBento/compare/v2.11.2...v2.11.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* Merge pull request [#711](https://github.com/thebentobot/dotBento/issues/711) from thebentobot/renovate/serilog.extensions.logging-11.x ([e031a2b](https://github.com/thebentobot/dotBento/commit/e031a2bd005750b3412edbd9262c79eaab4ddf03))
+
 ## [2.11.2](https://github.com/thebentobot/dotBento/compare/v2.11.1...v2.11.2) (2026-12-12)
 
 
