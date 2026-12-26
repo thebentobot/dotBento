@@ -4,6 +4,7 @@
         "changelog-path": "CHANGELOG.md",
         "release-type": "simple",
         "package-name": "dotBento",
+        "include-component-in-tag": false,
         "include-v-in-tag": true
       }
     },
